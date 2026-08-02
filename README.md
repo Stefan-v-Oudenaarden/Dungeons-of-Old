@@ -87,6 +87,17 @@ Some places use modern technologies, mostly AI, to improve the experience while 
 - [TextWorld](https://www.microsoft.com/en-us/research/blog/textworld-a-learning-environment-for-training-reinforcement-learning-agents-inspired-by-text-based-games/) : generator for synthetic text games, also able to run existing IF story files.
 - [TALES](https://microsoft.github.io/tale-suite/) : benchmark combining Jericho, TextWorld, ALFWorld and ScienceWorld; current models score badly on the human-written games.
 
+## Sources
+
+Dungeons of old uses its own world model file structure: DOOF. Shor for Dungeons of Old File. Since the goal is to be faithful to the original games we don't rebuild from scratch. Instead we read the original data, rooms, objects, etc and convert into DOOF. DOOF is honestly just json.
+
+For Adventure, `adventure.yaml` is mostly there, since ESR did the work of turning the original opaque `advent.dat` record format into structured data. Automapper reshapes that YAML into this project's DOOF world model files. For the Zork trilogy there will be zil parsers that convert to the DOOF files.
+
+- [historicalsource/zork1](https://github.com/historicalsource/zork1) : the official Zork I ZIL source, released by Jason Scott/Activision.
+- [historicalsource/zork2](https://github.com/historicalsource/zork2) : the official Zork II ZIL source.
+- [historicalsource/zork3](https://github.com/historicalsource/zork3) : the official Zork III ZIL source.
+- [open-adventure](https://gitlab.com/esr/open-adventure) : ESR's forward-port of Crowther & Woods' Adventure 2.5, containing [adventure.yaml](https://gitlab.com/esr/open-adventure/-/blob/master/adventure.yaml) — the world data this project's extractor reads for Colossal Cave Adventure.
+
 ## Preservation, source and reference projects
 
 - [historicalsource/zork1](https://github.com/historicalsource/zork1), [zork2](https://github.com/historicalsource/zork2), [zork3](https://github.com/historicalsource/zork3) : Infocom's own ZIL sources, released by Jason Scott; readable, but not compilable with anything that still exists.
