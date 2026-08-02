@@ -1,61 +1,100 @@
 {
+  "meta": {
+    "introText": "Starting the sandbox adventure tiny.doof. Its not really an adventure, its a series of rooms connected to test whatever system is currently being worked on. Right now that is engine start-up and navigation."
+  },
   "rooms": [
     {
       "id": "START",
       "name": "End Of Road",
       "descriptions": {
         "description": "You are standing at the end of a road before a small brick building.",
-        "firstTimeDescription": "You are standing at the end of a road before a small brick building. Around you is a forest. A small stream flows out of the building and down a gully.",
-        "conditionalDescriptions": [
-          {
-            "when": { "not": { "flag": "LAMP_LIT" } },
-            "text": "Dusk is gathering; you should find a light before going below."
-          }
-        ]
+        "firstTimeDescription": "You are standing at the end of a road before a small brick building. Around you is a forest. A small stream flows out of the building and down a gully. The road climbs north, a path leads south into a valley, and the forest grows thick to the west. The building's door stands open in front of you.",
+        "longDescription": "The road behind you climbs a low hill to the north. A well-worn path leads south into a valley, and the trees crowd in thickest to the west. The small brick building sits right here, its door open for anyone who wants to go in."
       },
       "flags": { "lit": true, "outside": true },
-      "tags": ["no-thief"],
-      "objects": ["LAMP"],
       "connections": [
-        { "name": "IN", "destination": "BUILDING" },
-        {
-          "name": "DOWN",
-          "destination": "GRATE",
-          "condition": {
-            "all": [{ "carrying": "LAMP" }, { "has": ["LAMP", "lit"] }]
-          },
-          "conditionFailure": "It is pitch dark down there. You'd be eaten by a grue."
-        },
-        { "name": "NORTH", "result": "The forest is too thick to walk through." }
-      ],
-      "score": { "visit": 0 }
+        { "name": "In", "destination": "BUILDING" },
+        { "name": "North", "destination": "HILL" },
+        { "name": "South", "destination": "VALLEY" },
+        { "name": "West", "destination": "FOREST" }
+      ]
     },
     {
       "id": "BUILDING",
       "name": "Inside Building",
       "descriptions": {
-        "description": "You are inside a building, a well house for a large spring."
+        "description": "You are inside a building, a well house for a large spring.",
+        "firstTimeDescription": "You are inside a building, a well house for a large spring. The walls are cool and damp, and the sound of running water echoes off the brick. Sunlight shows through the open doorway leading back out.",
+        "longDescription": "A shallow spring bubbles up in the corner of the room and drains away through a crack in the floor, feeding the stream outside. The only way back is out through the doorway behind you."
       },
-      "flags": { "lit": true },
-      "scenery": ["SPRING"],
-      "connections": [{ "name": "OUT", "destination": "START" }]
+      "flags": { "lit": true, "outside": false },
+      "connections": [{ "name": "Out", "destination": "START" }]
     },
     {
-      "id": "GRATE",
-      "name": "Below The Grate",
+      "id": "HILL",
+      "name": "Hill In Road",
       "descriptions": {
-        "description": "You are in a small chamber beneath a 3x3 steel grate to the surface."
+        "description": "You have walked up a hill, still in the forest. The road slopes back down to the south.",
+        "firstTimeDescription": "You have walked up a hill, still in the forest. The road slopes back down to the south. To the north, the trees thin out and the ground rises further.",
+        "longDescription": "From here you can just make out the shape of the land: a valley to the south of the road, and higher, rockier ground rising to the north."
       },
-      "flags": { "lit": false },
-      "state": "closed",
-      "states": ["closed", "open"],
+      "flags": { "outside": true },
       "connections": [
-        {
-          "name": "UP",
-          "destination": "START",
-          "condition": { "open": "GRATE_DOOR" },
-          "conditionFailure": "The grate is locked."
-        }
+        { "name": "South", "destination": "START" },
+        { "name": "North", "result": "The hill grows too steep and rocky to climb further." }
+      ]
+    },
+    {
+      "id": "VALLEY",
+      "name": "Valley",
+      "descriptions": {
+        "description": "You are in a valley in the forest beside a stream tumbling along a rocky bed.",
+        "firstTimeDescription": "You are in a valley in the forest beside a stream tumbling along a rocky bed. The path you came down leads back north, and the stream drops away down over the rocks.",
+        "longDescription": "The valley walls rise steeply on either side, thick with pine. Behind you the path climbs back north out of the valley, and the stream continues on downhill."
+      },
+      "flags": { "outside": true },
+      "connections": [
+        { "name": "North", "destination": "START" },
+        { "name": "Down", "destination": "STREAM" }
+      ]
+    },
+    {
+      "id": "STREAM",
+      "name": "At Stream",
+      "descriptions": {
+        "description": "You are at the bottom of a valley, standing beside a stream.",
+        "firstTimeDescription": "You are at the bottom of a valley, standing beside a stream. The water is cold and clear, running quickly over smooth stones. The only way from here is back up the way you came.",
+        "longDescription": "The stream bends out of sight both upstream and down, but the only way back is up the slope behind you."
+      },
+      "flags": { "outside": true },
+      "connections": [{ "name": "Up", "destination": "VALLEY" }]
+    },
+    {
+      "id": "FOREST",
+      "name": "Forest",
+      "descriptions": {
+        "description": "You are in open forest, with a big tree by a path junction.",
+        "firstTimeDescription": "You are in open forest, with a big tree by a path junction. A path leads back east, and the forest continues, darker, to the west.",
+        "longDescription": "Sunlight filters weakly through the canopy here. Behind you to the east, the path leads back toward the road. Somewhere off to the west the trees grow closer together."
+      },
+      "flags": { "outside": true },
+      "connections": [
+        { "name": "East", "destination": "START" },
+        { "name": "West", "destination": "DEEP_FOREST" }
+      ]
+    },
+    {
+      "id": "DEEP_FOREST",
+      "name": "Deep Forest",
+      "descriptions": {
+        "description": "You are in the middle of a dense forest, with trees all around.",
+        "firstTimeDescription": "You are in the middle of a dense forest, with trees all around. It's hard to tell one direction from another in here. The only clear way seems to be back east; to the north, the trees only grow thicker.",
+        "longDescription": "The undergrowth is thick and tangled. The only clear way through is back east, toward the path junction. To the north the woods grow only denser, offering no path."
+      },
+      "flags": { "outside": true },
+      "connections": [
+        { "name": "East", "destination": "FOREST" },
+        { "name": "North", "result": "You'd get lost wandering deeper into the forest." }
       ]
     }
   ]

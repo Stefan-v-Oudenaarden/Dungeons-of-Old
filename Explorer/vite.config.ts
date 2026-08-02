@@ -15,7 +15,11 @@ export default defineConfig({
     // `clientBundle.scan` inlines every `i-*` icon it finds in source into the
     // bundle. Without it @iconify/vue falls back to fetching api.iconify.design
     // at runtime, which we don't want.
-    ui({ icon: { clientBundle: { scan: true } } }),
+    ui({
+      icon: { clientBundle: { scan: true } },
+      components: { dirs: ['src/ui/components'] },
+      autoImport: { dirs: ['src/stores', 'src/engine/types'] },
+    }),
   ],
   resolve: {
     alias: {

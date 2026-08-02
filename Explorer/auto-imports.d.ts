@@ -19,6 +19,16 @@ declare global {
   const useResizable: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/composables/useResizable').useResizable
   const useScrollShadow: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/composables/useScrollShadow').useScrollShadow
   const useScrollspy: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/composables/useScrollspy').useScrollspy
+  const useSettingsStore: typeof import('./src/stores/settings').useSettingsStore
   const useToast: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/composables/useToast').useToast
   const useTour: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/composables/useTour').useTour
+}
+// for type re-export
+declare global {
+  // @ts-ignore
+  export type { GameActionResponse, AvailableDirection, GameAction, SystemMessage, GameMessage } from './src/engine/types/GameMessages'
+  import('./src/engine/types/GameMessages')
+  // @ts-ignore
+  export type { Threshold, Condition, DescriptionRule, Descriptions, Connection, Room, Doof } from './src/engine/types/doof'
+  import('./src/engine/types/doof')
 }

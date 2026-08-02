@@ -68,5 +68,6 @@ export interface Room {
 
 /** `Doof.cs` **/
 export interface Doof {
+  meta?: { introText?: string }
   rooms: Room[]
 }
