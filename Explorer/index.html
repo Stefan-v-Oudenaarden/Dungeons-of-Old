@@ -71,6 +71,16 @@
       #dungeon section p {
         margin: 0;
       }
+      #dungeon img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 0.25rem;
+      }
+      #dungeon footer {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        opacity: 0.7;
+      }
       @media (prefers-color-scheme: dark) {
         body {
           background: #2b2013;
@@ -83,6 +93,7 @@
     <div id="dungeon">
       <main>
         <header>
+          <img src="/banner.png" width="1200" height="630" alt="Dungeons of Old" />
           <h1>Dungeons of Old</h1>
           <p>
             A web reimplementation of the classic text adventures: Colossal Cave Adventure and the Zork trilogy. Updated
@@ -108,6 +119,7 @@
           <h2>Zork III</h2>
           <p>The Dungeon Master.</p>
         </section>
+        <footer>&copy; 2026 Stefan van Oudenaarden</footer>
       </main>
     </div>
     <script type="module" src="/src/main.ts"></script>
