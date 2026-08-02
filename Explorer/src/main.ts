@@ -26,4 +26,4 @@ app.use(pinia)
 app.use(router)
 app.use(ui)
 
-app.mount('#app')
+app.mount('#dungeon')

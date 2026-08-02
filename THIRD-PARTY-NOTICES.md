@@ -7,6 +7,10 @@ This project depends on and reads from third-party software and data, each under
 - **Colossal Cave Adventure** ([open-adventure](https://gitlab.com/esr/open-adventure)) — 2-clause BSD, with Don Woods' written permission (15 May 2017).
 - **Zork I / II / III** ([historicalsource](https://github.com/historicalsource)) — MIT, relicensed by Microsoft/Activision (20 Nov 2025). No trademark grant; do not brand this project "Zork".
 
+## Standalone assets (not npm packages)
+
+- **Dungeon icons** ([flaticon.com/free-icons/dungeon](https://www.flaticon.com/free-icons/dungeon)) created by Magnific — Flaticon. Attribution required.
+
 ## Explorer (npm)
 
 ### MIT

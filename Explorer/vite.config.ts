@@ -22,4 +22,13 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/explorer-[hash].js',
+        chunkFileNames: 'assets/explorer-[name]-[hash].js',
+        assetFileNames: 'assets/explorer-[name]-[hash][extname]',
+      },
+    },
+  },
 })

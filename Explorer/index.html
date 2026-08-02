@@ -2,12 +2,114 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dungeons of Old</title>
+    <title>Dungeons of Old : Colossal Cave Adventure and Zork, in a modern web interface.</title>
+    <meta
+      name="description"
+      content="A web reimplementation of the classic text adventures: Colossal Cave Adventure and the Zork trilogy. Updated interfaces and presentation, public domain art, a little music."
+    />
+    <link rel="canonical" href="https://soudenaarden.tech/Dungeons-of-Old/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dungeons of Old" />
+    <meta
+      property="og:description"
+      content="A web reimplementation of the classic text adventures: Colossal Cave Adventure and the Zork trilogy. Updated interfaces and presentation, public domain art, a little music."
+    />
+    <meta property="og:url" content="https://soudenaarden.tech/Dungeons-of-Old/" />
+    <meta property="og:image" content="https://soudenaarden.tech/Dungeons-of-Old/banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dungeons of Old" />
+    <meta
+      name="twitter:description"
+      content="A web reimplementation of the classic text adventures: Colossal Cave Adventure and the Zork trilogy."
+    />
+    <meta name="twitter:image" content="https://soudenaarden.tech/Dungeons-of-Old/banner.png" />
+    <style>
+      body {
+        margin: 0;
+        background: #f4ecd8;
+        color: #3a2f22;
+        font-family: 'Inter Variable', system-ui, sans-serif;
+      }
+      #dungeon main {
+        max-width: 48rem;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding: 1.5rem;
+      }
+      #dungeon header {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      #dungeon h1 {
+        margin: 0;
+        font-family: 'Source Serif 4 Variable', Georgia, serif;
+        color: #d98f2b;
+        font-size: 1.875rem;
+      }
+      #dungeon nav a {
+        color: #d98f2b;
+      }
+      #dungeon section {
+        margin-top: 1rem;
+      }
+      #dungeon section h2 {
+        margin: 0 0 0.25rem;
+        font-size: 1.25rem;
+      }
+      #dungeon section p {
+        margin: 0;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #2b2013;
+          color: #f4ecd8;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="dungeon">
+      <main>
+        <header>
+          <h1>Dungeons of Old</h1>
+          <p>
+            A web reimplementation of the classic text adventures: Colossal Cave Adventure and the Zork trilogy. Updated
+            interfaces and presentation, public domain art, a little music.
+          </p>
+        </header>
+        <nav>
+          <a href="#/play">Play the sandbox adventure</a>
+        </nav>
+        <section>
+          <h2>Colossal Cave Adventure</h2>
+          <p>The original 1976 cave exploration adventure.</p>
+        </section>
+        <section>
+          <h2>Zork I</h2>
+          <p>The Great Underground Empire.</p>
+        </section>
+        <section>
+          <h2>Zork II</h2>
+          <p>The Wizard of Frobozz.</p>
+        </section>
+        <section>
+          <h2>Zork III</h2>
+          <p>The Dungeon Master.</p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

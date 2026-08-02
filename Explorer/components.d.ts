@@ -16,9 +16,5 @@ declare module 'vue' {
     UApp: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/components/App.vue')['default']
     UButton: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/components/Button.vue')['default']
     UCard: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/components/Card.vue')['default']
-    UIcon: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/vue/components/Icon.vue')['default']
-    UInputNumber: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/components/InputNumber.vue')['default']
-    UModal: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/components/Modal.vue')['default']
-    USwitch: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/components/Switch.vue')['default']
   }
 }
