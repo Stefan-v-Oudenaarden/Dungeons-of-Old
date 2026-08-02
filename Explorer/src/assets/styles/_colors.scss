@@ -1,0 +1,25 @@
+@use 'variables' as v;
+
+:root {
+  --ui-bg: #{v.$color-paper-light};
+  --ui-bg-muted: #{v.$color-paper-raised-light};
+  --ui-text: #{v.$color-ink-light};
+  --ui-text-muted: #{v.$color-ink-muted-light};
+  --ui-border: #{v.$color-border-light};
+  --ui-primary: #{v.$color-lantern};
+  --ui-success: #{v.$color-success};
+  --ui-error: #{v.$color-error};
+  --ui-info: #{v.$color-info};
+}
+
+.dark {
+  --ui-bg: #{v.$color-paper-dark};
+  --ui-bg-muted: #{v.$color-paper-raised-dark};
+  --ui-text: #{v.$color-ink-dark};
+  --ui-text-muted: #{v.$color-ink-muted-dark};
+  --ui-border: #{v.$color-border-dark};
+  --ui-primary: #{v.$color-lantern};
+  --ui-success: #{v.$color-success};
+  --ui-error: #{v.$color-error};
+  --ui-info: #{v.$color-info};
+}

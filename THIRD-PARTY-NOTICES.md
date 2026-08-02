@@ -31,7 +31,7 @@ typescript
 
 ### SIL Open Font License 1.1 (OFL-1.1)
 
-@fontsource-variable/inter, @fontsource-variable/jetbrains-mono, @fontsource-variable/source-serif-4
+@fontsource-variable/inter, @fontsource-variable/jetbrains-mono, @fontsource-variable/source-serif-4, @fontsource-variable/literata, @fontsource-variable/newsreader, @fontsource/averia-serif-libre, @fontsource/cormorant-unicase
 
 ## Automapper (NuGet)
 

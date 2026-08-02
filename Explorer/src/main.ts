@@ -1,6 +1,10 @@
 import '@fontsource-variable/jetbrains-mono'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/source-serif-4'
+import '@fontsource/averia-serif-libre/700.css'
+import '@fontsource/cormorant-unicase/700.css'
+import '@fontsource-variable/literata'
+import '@fontsource-variable/newsreader'
 
 import './assets/styles/tailwind.css'
 import './assets/styles/main.scss'

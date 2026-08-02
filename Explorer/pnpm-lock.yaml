@@ -14,7 +14,19 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource-variable/literata':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource-variable/newsreader':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@fontsource-variable/source-serif-4':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource/averia-serif-libre':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource/cormorant-unicase':
         specifier: ^5.3.0
         version: 5.3.0
       '@nuxt/ui':
@@ -505,8 +517,20 @@ packages:
   '@fontsource-variable/jetbrains-mono@5.3.0':
     resolution: {integrity: sha512-F32xpS2NsGYoQi2ADSkKTgpJj7ozajsGgDJ8woTnqjmIB+dxDIqImjl4pXZVEExu8UFZ2ndhmX18EBS/hdz3Lw==}
 
+  '@fontsource-variable/literata@5.3.0':
+    resolution: {integrity: sha512-1Jw7xvOcoGyB83lxB2nG4bfNbqtX2/TTbdh9sHAOmU064SvmSdulDtA5RBu5JYWf64fdaKX7xU+z3GO1T2bCHA==}
+
+  '@fontsource-variable/newsreader@5.3.0':
+    resolution: {integrity: sha512-rrzYi43qMpbzwuFtf9OkWH8sxAPVPcQQQEwXpPtwaKYeJ8yVg5aLs5kawmo1f2Q1t1M38TLmEKCkGVDsYwgdFw==}
+
   '@fontsource-variable/source-serif-4@5.3.0':
     resolution: {integrity: sha512-9vch9WqxjaaA+1o9Ur8pOgIGbCYLjRReOUel23A6lOpD1syptgjtkORevvNmldJ5kGXQL29onQUqI5Ltz0s3bQ==}
+
+  '@fontsource/averia-serif-libre@5.3.0':
+    resolution: {integrity: sha512-rjZmEKNuUrh1AmjCiikhMwCBO0Ce5is9Y1BhSuo6PY5S9bymdI84TRMO96pUDgBIPpClLivFDp7pUBDWGckEpA==}
+
+  '@fontsource/cormorant-unicase@5.3.0':
+    resolution: {integrity: sha512-x9aUMox6cSI3aWckMDlinaBWdRhVteKTLakTAkzdRHlpAIVMspUgRaV1qkCR4ZcWlovyc7KUq7zqUb/F72/8lQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3674,7 +3698,15 @@ snapshots:
 
   '@fontsource-variable/jetbrains-mono@5.3.0': {}
 
+  '@fontsource-variable/literata@5.3.0': {}
+
+  '@fontsource-variable/newsreader@5.3.0': {}
+
   '@fontsource-variable/source-serif-4@5.3.0': {}
+
+  '@fontsource/averia-serif-libre@5.3.0': {}
+
+  '@fontsource/cormorant-unicase@5.3.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

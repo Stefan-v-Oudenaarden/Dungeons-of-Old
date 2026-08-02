@@ -1,5 +1,44 @@
-/* Kept as plain CSS, not SCSS: Sass requires `@use` before any other rule, so
-   these Tailwind/Nuxt UI imports cannot sit above the `@use` lines in main.scss.
-   Imported from main.ts *before* main.scss so our SCSS wins the cascade. */
 @import 'tailwindcss';
 @import '@nuxt/ui';
+
+@theme static {
+  --color-paper-light: #f4ecd8;
+  --color-paper-raised-light: #fffaf0;
+  --color-ink-light: #3a2f22;
+  --color-ink-muted-light: #7a6a52;
+  --color-border-light: #dcd0b4;
+
+  --color-paper-dark: #2b2013;
+  --color-paper-raised-dark: #3a2c1a;
+  --color-ink-dark: #f4ecd8;
+  --color-ink-muted-dark: #b8a888;
+  --color-border-dark: #4a3a24;
+
+  --color-lantern: #d98f2b;
+  --color-lantern-contrast: #3a2f22;
+  --color-lantern-light: #e6ab55;
+  --color-lantern-dark: #a86a1d;
+  --color-lantern-muted-light: #f0dcb8;
+  --color-lantern-muted-dark: #4a3312;
+
+  --color-success: #5a7a3a;
+  --color-success-contrast: #f4ecd8;
+  --color-success-light: #7a9c56;
+  --color-success-dark: #3f5a26;
+  --color-success-muted-light: #dde8cd;
+  --color-success-muted-dark: #2a3a1a;
+
+  --color-error: #b8492f;
+  --color-error-contrast: #f4ecd8;
+  --color-error-light: #cf6b4f;
+  --color-error-dark: #8f3620;
+  --color-error-muted-light: #f2ddd4;
+  --color-error-muted-dark: #3a2018;
+
+  --color-info: #3a7a72;
+  --color-info-contrast: #f4ecd8;
+  --color-info-light: #5a9c92;
+  --color-info-dark: #26564f;
+  --color-info-muted-light: #d9ece9;
+  --color-info-muted-dark: #1c3733;
+}

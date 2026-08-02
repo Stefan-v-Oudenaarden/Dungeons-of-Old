@@ -1,7 +1,49 @@
 $font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 $font-ui: 'Inter Variable', system-ui, sans-serif;
 $font-display: 'Source Serif 4 Variable', Georgia, serif;
+$font-title-belwe: 'Averia Serif Libre', Georgia, serif;
+$font-title-unicase: 'Cormorant Unicase', Georgia, serif;
+$font-reading-literata: 'Literata Variable', Georgia, serif;
+$font-reading-newsreader: 'Newsreader Variable', Georgia, serif;
+
+$color-paper-light: #f4ecd8; // cream parchment — the "West of House" pane
+$color-paper-raised-light: #fffaf0;
+$color-ink-light: #3a2f22; // warm dark brown, not black
+$color-ink-muted-light: #7a6a52;
+$color-border-light: #dcd0b4;
+
+$color-paper-dark: #2b2013; // the "Behind House" dark brown map panel
+$color-paper-raised-dark: #3a2c1a;
+$color-ink-dark: #f4ecd8;
+$color-ink-muted-dark: #b8a888;
+$color-border-dark: #4a3a24;
 
 $color-lantern: #d98f2b;
+$color-lantern-contrast: $color-ink-light;
+$color-lantern-light: #e6ab55;
+$color-lantern-dark: #a86a1d;
+$color-lantern-muted-light: #f0dcb8;
+$color-lantern-muted-dark: #4a3312;
+
+$color-success: #5a7a3a; // moss
+$color-success-contrast: $color-paper-light;
+$color-success-light: #7a9c56;
+$color-success-dark: #3f5a26;
+$color-success-muted-light: #dde8cd;
+$color-success-muted-dark: #2a3a1a;
+
+$color-error: #b8492f; // rust
+$color-error-contrast: $color-paper-light;
+$color-error-light: #cf6b4f;
+$color-error-dark: #8f3620;
+$color-error-muted-light: #f2ddd4;
+$color-error-muted-dark: #3a2018;
+
+$color-info: #3a7a72; // verdigris
+$color-info-contrast: $color-paper-light;
+$color-info-light: #5a9c92;
+$color-info-dark: #26564f;
+$color-info-muted-light: #d9ece9;
+$color-info-muted-dark: #1c3733;
 
 $space-gutter: 1rem;
