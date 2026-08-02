@@ -1,0 +1,14 @@
+@use 'variables' as *;
+
+body {
+  font-family: $font-ui;
+}
+
+.doof-mono {
+  font-family: $font-mono;
+}
+
+.doof-display {
+  font-family: $font-display;
+  color: $color-lantern;
+}

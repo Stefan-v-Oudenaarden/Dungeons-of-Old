@@ -1,0 +1,62 @@
+{
+  "rooms": [
+    {
+      "id": "START",
+      "name": "End Of Road",
+      "descriptions": {
+        "description": "You are standing at the end of a road before a small brick building.",
+        "firstTimeDescription": "You are standing at the end of a road before a small brick building. Around you is a forest. A small stream flows out of the building and down a gully.",
+        "conditionalDescriptions": [
+          {
+            "when": { "not": { "flag": "LAMP_LIT" } },
+            "text": "Dusk is gathering; you should find a light before going below."
+          }
+        ]
+      },
+      "flags": { "lit": true, "outside": true },
+      "tags": ["no-thief"],
+      "objects": ["LAMP"],
+      "connections": [
+        { "name": "IN", "destination": "BUILDING" },
+        {
+          "name": "DOWN",
+          "destination": "GRATE",
+          "condition": {
+            "all": [{ "carrying": "LAMP" }, { "has": ["LAMP", "lit"] }]
+          },
+          "conditionFailure": "It is pitch dark down there. You'd be eaten by a grue."
+        },
+        { "name": "NORTH", "result": "The forest is too thick to walk through." }
+      ],
+      "score": { "visit": 0 }
+    },
+    {
+      "id": "BUILDING",
+      "name": "Inside Building",
+      "descriptions": {
+        "description": "You are inside a building, a well house for a large spring."
+      },
+      "flags": { "lit": true },
+      "scenery": ["SPRING"],
+      "connections": [{ "name": "OUT", "destination": "START" }]
+    },
+    {
+      "id": "GRATE",
+      "name": "Below The Grate",
+      "descriptions": {
+        "description": "You are in a small chamber beneath a 3x3 steel grate to the surface."
+      },
+      "flags": { "lit": false },
+      "state": "closed",
+      "states": ["closed", "open"],
+      "connections": [
+        {
+          "name": "UP",
+          "destination": "START",
+          "condition": { "open": "GRATE_DOOR" },
+          "conditionFailure": "The grate is locked."
+        }
+      ]
+    }
+  ]
+}

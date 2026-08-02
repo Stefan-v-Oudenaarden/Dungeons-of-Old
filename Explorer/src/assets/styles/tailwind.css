@@ -1,0 +1,5 @@
+/* Kept as plain CSS, not SCSS: Sass requires `@use` before any other rule, so
+   these Tailwind/Nuxt UI imports cannot sit above the `@use` lines in main.scss.
+   Imported from main.ts *before* main.scss so our SCSS wins the cascade. */
+@import 'tailwindcss';
+@import '@nuxt/ui';

@@ -96,7 +96,7 @@ For Adventure, `adventure.yaml` is mostly there, since ESR did the work of turni
 - [historicalsource/zork1](https://github.com/historicalsource/zork1) : the official Zork I ZIL source, released by Jason Scott/Activision.
 - [historicalsource/zork2](https://github.com/historicalsource/zork2) : the official Zork II ZIL source.
 - [historicalsource/zork3](https://github.com/historicalsource/zork3) : the official Zork III ZIL source.
-- [open-adventure](https://gitlab.com/esr/open-adventure) : ESR's forward-port of Crowther & Woods' Adventure 2.5, containing [adventure.yaml](https://gitlab.com/esr/open-adventure/-/blob/master/adventure.yaml) — the world data this project's extractor reads for Colossal Cave Adventure.
+- [open-adventure](https://gitlab.com/esr/open-adventure) : ESR's forward-port of Crowther & Woods' Adventure 2.5, containing [adventure.yaml](https://gitlab.com/esr/open-adventure/-/blob/master/adventure.yaml) : the world data this project's extractor reads for Colossal Cave Adventure.
 
 ## Preservation, source and reference projects
 
