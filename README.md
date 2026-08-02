@@ -7,17 +7,17 @@ Dungeons of Old is a web game that will let people experience the classic text a
 - Zork 2
 - Zork 3
 
-In 2025 Microsoft put Zork under MIT license after there had already been years of considering it semi public domain by the community. Because of this there is a lot of way to experience these oldest dungeon exploration games online. A number of which documented below. Ranging from the old games emulated, wrappers and Z-Language interpreters and generative AI model projects.
+In 2025 Microsoft put Zork under MIT license, after years of the community already treating it as semi public domain. Because of this there are a lot of ways to experience these oldest dungeon exploration games online, a number of which are documented below. They range from the old games emulated, to wrappers and Z-Language interpreters and generative AI model projects.
 
 ## This project
 
-I've got my issues with using AI to produce art for these games. But I think trying to present them in in a more modern way with music, limited visuals and improved interfaces is a good thing. The actual Fiction of the Interactive Fiction should remain the primary focus but the handles on that fiction could be improved. And some music would not hurt anything.
+I've got my issues with using AI to produce art for these games. But I think trying to present them in a more modern way with music, limited visuals and improved interfaces is a good thing. The actual Fiction of the Interactive Fiction should remain the primary focus but the handles on that fiction could be improved. And some music would not hurt anything.
 
-The goal of this project is to build not modern but updated games, with public domain art assets to enrich the experience and new interface patterns. Its been over 40 years. We can use buttons now, inventories can have screens, a combat system thats a little better than random tables is possible.
+The goal of this project is to build not modern but updated games, with public domain art assets to enrich the experience and new interface patterns. It's been over 40 years. We can use buttons now, inventories can have screens, a combat system that's a little better than random tables is possible.
 
 ## Other ways to play Zork
 
-The obvious way to play zork is to just run the original executables in a website. Thats trivial on modern hardware and perfectly achievable. Run DOSBox in the browser and start one of the old game executables. Places that do this include the internet archive and classicreload.com. This is as classic an experience possible in a browser. You could, ofcourse also just run the game, in an emulator or maybe you keep an retro pc around, its a hobby now.
+The obvious way to play Zork is to just run the original executables in a website. That's trivial on modern hardware and perfectly achievable. Run DOSBox in the browser and start one of the old game executables. Places that do this include the Internet Archive and classicreload.com. This is as classic an experience as possible in a browser. You could, of course, also just run the game in an emulator, or maybe you keep a retro PC around, it's a hobby now.
 
 **Internet Archive (DOSBox-in-browser):**
 
@@ -37,7 +37,7 @@ The obvious way to play zork is to just run the original executables in a websit
 - [Classic Adventure : The Original Colossal Cave!](https://classicreload.com/classic-adventure-the-original-colossal-cave.html)
 - [Colossal Cave Revisited](https://classicreload.com/colossal-cave-revisited.html)
 
-But you could also run the actual z-machine language emulation in the browser, skip DOS and the executable. There are ofcourse plenty of places that let you play these games this way. The site [iplayif.com](https://iplayif.com) lets you run any z-machine game, you can bring your own. If you care about the technology itself, [Visible Zorker](https://eblong.com/infocom/visi/zork1/) is a great place to experience Zork and some other Infocom offerings. It links the live game to the original ZIL source as you play. Andrew Plotkin (the author) writes about the project on his [Zarf Updates blog](https://blog.zarfhome.com/2025/01/the-visible-zorker) and funds ongoing Visible Infocom games through the [Visible Zorker Patreon](https://www.patreon.com/VisibleZorker).
+But you could also run the actual z-machine language emulation in the browser, skip DOS and the executable. There are of course plenty of places that let you play these games this way. The site [iplayif.com](https://iplayif.com) lets you run any z-machine game, you can bring your own. If you care about the technology itself, [Visible Zorker](https://eblong.com/infocom/visi/zork1/) is a great place to experience Zork and some other Infocom offerings. It links the live game to the original ZIL source as you play. Andrew Plotkin (the author) writes about the project on his [Zarf Updates blog](https://blog.zarfhome.com/2025/01/the-visible-zorker) and funds ongoing Visible Infocom games through the [Visible Zorker Patreon](https://www.patreon.com/VisibleZorker).
 
 **Z-machine interpreters and players:**
 
@@ -89,9 +89,9 @@ Some places use modern technologies, mostly AI, to improve the experience while 
 
 ## Sources
 
-Dungeons of old uses its own world model file structure: DOOF. Shor for Dungeons of Old File. Since the goal is to be faithful to the original games we don't rebuild from scratch. Instead we read the original data, rooms, objects, etc and convert into DOOF. DOOF is honestly just json.
+Dungeons of Old uses its own world model file structure: DOOF. Short for Dungeons of Old File. Since the goal is to be faithful to the original games we don't rebuild from scratch. Instead we read the original data, rooms, objects, etc. and convert it into DOOF. DOOF is honestly just JSON.
 
-For Adventure, `adventure.yaml` is mostly there, since ESR did the work of turning the original opaque `advent.dat` record format into structured data. Automapper reshapes that YAML into this project's DOOF world model files. For the Zork trilogy there will be zil parsers that convert to the DOOF files.
+For Adventure, `adventure.yaml` is mostly there, since ESR did the work of turning the original opaque `advent.dat` record format into structured data. Automapper reshapes that YAML into this project's DOOF world model files. For the Zork trilogy there will be ZIL parsers that convert to the DOOF files.
 
 - [historicalsource/zork1](https://github.com/historicalsource/zork1) : the official Zork I ZIL source, released by Jason Scott/Activision.
 - [historicalsource/zork2](https://github.com/historicalsource/zork2) : the official Zork II ZIL source.
