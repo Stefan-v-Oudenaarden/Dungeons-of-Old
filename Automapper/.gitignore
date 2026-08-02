@@ -1,0 +1,9 @@
+## .NET
+bin/
+obj/
+*.user
+.vs/
+
+## Machine-local config override (not checked in)
+appsettings.Local.json
+appsettings.*.Local.json

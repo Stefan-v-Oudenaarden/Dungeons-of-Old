@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Adventure/Adventure.csproj" />
+  <Project Path="Dungeons Of Old Format/Dungeons Of Old Format.csproj" Id="000b7440-ca53-41ff-b5ed-1828c5161c7d" />
+</Solution>
