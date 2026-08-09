@@ -9,6 +9,9 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="prefetch" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>Dungeons of Old : Colossal Cave Adventure and Zork, in a modern web interface.</title>
     <meta
       name="description"
@@ -33,11 +36,23 @@
     />
     <meta name="twitter:image" content="https://soudenaarden.tech/Dungeons-of-Old/banner.png" />
     <style>
+      @font-face {
+        font-family: 'Schibsted Grotesk Variable';
+        src: url('/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: 'Source Serif 4 Variable';
+        src: url('/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2-variations');
+        font-weight: 100 900;
+        font-display: block;
+      }
       body {
         margin: 0;
         background: #f4ecd8;
         color: #3a2f22;
-        font-family: 'Inter Variable', system-ui, sans-serif;
+        font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
       }
       #dungeon main {
         max-width: 48rem;
@@ -47,10 +62,22 @@
         gap: 2rem;
         padding: 1.5rem;
       }
-      #dungeon header {
+      #dungeon .banner-img,
+      #dungeon footer {
+        position: absolute;
+        top: -9999999px;
+        left: -9999999px;
+        z-index: -1;
+      }
+      #dungeon .banner {
         display: flex;
         flex-direction: column;
         gap: 1rem;
+      }
+      #dungeon .banner img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 0.25rem;
       }
       #dungeon h1 {
         margin: 0;
@@ -58,26 +85,70 @@
         color: #d98f2b;
         font-size: 1.875rem;
       }
-      #dungeon nav a {
-        color: #d98f2b;
+      #dungeon .card-group,
+      #dungeon .zork-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
       }
-      #dungeon section {
-        margin-top: 1rem;
+      #dungeon .zork-grid {
+        display: grid;
+        grid-template-columns: 1fr;
       }
-      #dungeon section h2 {
-        margin: 0 0 0.25rem;
-        font-size: 1.25rem;
+      @media (min-width: 640px) {
+        #dungeon .zork-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
       }
-      #dungeon section p {
+      #dungeon .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+        border: 1px solid #dcd0b4;
+        display: flex;
+        flex-direction: column;
+      }
+      #dungeon .card-header {
+        padding: 1rem 1.5rem;
+        font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+        font-size: 0.875rem;
+        background: #2b2013;
+        color: #f4ecd8;
+      }
+      #dungeon .card-body {
+        padding: 1.5rem;
+        background: #fffaf0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      #dungeon .card-body p {
         margin: 0;
+        font-family: 'Literata Variable', Georgia, serif;
       }
-      #dungeon img {
-        max-width: 100%;
-        height: auto;
-        border-radius: 0.25rem;
+      #dungeon .btn {
+        margin-top: auto;
+        align-self: flex-start;
+        border-radius: 0.375rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        padding: 0.375rem 0.625rem;
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      #dungeon .btn-success {
+        background: #5a7a3a;
+        color: #f4ecd8;
+      }
+      #dungeon .btn-disabled {
+        background: #3a2f22;
+        color: #f4ecd8;
+        opacity: 0.75;
+        cursor: not-allowed;
       }
       #dungeon footer {
-        margin-top: 1rem;
         font-size: 0.875rem;
         opacity: 0.7;
       }
@@ -86,39 +157,71 @@
           background: #2b2013;
           color: #f4ecd8;
         }
+        #dungeon .card {
+          border-color: #4a3a24;
+        }
+        #dungeon .card-body {
+          background: #3a2c1a;
+        }
       }
     </style>
   </head>
   <body>
     <div id="dungeon">
       <main>
-        <header>
-          <img src="/banner.png" width="1200" height="630" alt="Dungeons of Old" />
+        <header class="banner">
+          <img class="banner-img" src="/banner.png" width="1200" height="630" alt="Dungeons of Old" />
           <h1>Dungeons of Old</h1>
           <p>
             A web reimplementation of the classic text adventures: Colossal Cave Adventure and the Zork trilogy. Updated
             interfaces and presentation, public domain art, a little music.
           </p>
         </header>
-        <nav>
-          <a href="#/play">Play the sandbox adventure</a>
-        </nav>
-        <section>
-          <h2>Colossal Cave Adventure</h2>
-          <p>The original 1976 cave exploration adventure.</p>
+
+        <section class="card-group">
+          <div class="card">
+            <div class="card-header">Sandbox Adventure</div>
+            <div class="card-body">
+              <p>A work-in-progress space for trying out the engine as it grows.</p>
+              <a class="btn btn-success" href="#/play">Play</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Colossal Cave Adventure</div>
+            <div class="card-body">
+              <p>The original 1976 cave exploration adventure.</p>
+              <button class="btn btn-disabled" type="button" disabled>Can't go that way</button>
+            </div>
+          </div>
         </section>
-        <section>
-          <h2>Zork I</h2>
-          <p>The Great Underground Empire.</p>
+
+        <section class="zork-grid">
+          <div class="card">
+            <div class="card-header">Zork I</div>
+            <div class="card-body">
+              <p>The Great Underground Empire.</p>
+              <button class="btn btn-disabled" type="button" disabled>Eaten by a grue</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Zork II</div>
+            <div class="card-body">
+              <p>The Wizard of Frobozz.</p>
+              <button class="btn btn-disabled" type="button" disabled>Spell not ready</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Zork III</div>
+            <div class="card-body">
+              <p>The Dungeon Master.</p>
+              <button class="btn btn-disabled" type="button" disabled>Patience, mortal</button>
+            </div>
+          </div>
         </section>
-        <section>
-          <h2>Zork II</h2>
-          <p>The Wizard of Frobozz.</p>
-        </section>
-        <section>
-          <h2>Zork III</h2>
-          <p>The Dungeon Master.</p>
-        </section>
+
         <footer>&copy; 2026 Stefan van Oudenaarden</footer>
       </main>
     </div>

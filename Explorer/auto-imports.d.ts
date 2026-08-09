@@ -29,6 +29,6 @@ declare global {
   export type { GameActionResponse, AvailableDirection, GameAction, SystemMessage, GameMessage } from './src/engine/types/GameMessages'
   import('./src/engine/types/GameMessages')
   // @ts-ignore
-  export type { Threshold, Condition, DescriptionRule, Descriptions, Connection, Room, Doof } from './src/engine/types/doof'
+  export type { Threshold, Condition, DescriptionRule, Descriptions, Connection, EnrichedData, Room, Doof } from './src/engine/types/doof'
   import('./src/engine/types/doof')
 }

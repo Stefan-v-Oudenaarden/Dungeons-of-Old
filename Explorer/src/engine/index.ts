@@ -18,6 +18,21 @@ const getDescription = (room: Room): string => {
   return room.descriptions.description
 }
 
+const getName = (room: Room): string => {
+  return room.name
+}
+
+export type Game = ReturnType<typeof createGame>
+
+let gameInstance: Game | undefined
+
+export const getGame = (doof: Doof): Game => {
+  if (!gameInstance) {
+    gameInstance = createGame(doof)
+  }
+  return gameInstance
+}
+
 export const createGame = (doof: Doof) => {
   const startRoom = doof.rooms[0]
   if (!startRoom) throw new Error('doof has no rooms')
@@ -39,9 +54,10 @@ export const createGame = (doof: Doof) => {
         kind: 'SystemMessage',
         message: doof.meta?.introText,
       })
+
       messages.push({
         kind: 'GameActionResponse',
-        descriptions: [getDescription(currentRoom)],
+        descriptions: [getName(currentRoom), getDescription(currentRoom)],
         directions: currentRoom.connections?.map((c) => {
           var direction: AvailableDirection = {
             direction: c.name,
@@ -50,6 +66,7 @@ export const createGame = (doof: Doof) => {
           }
           return direction
         }),
+        roomId: currentRoom.id,
       })
 
       markRoomVisited(currentRoom)
@@ -84,7 +101,7 @@ export const createGame = (doof: Doof) => {
 
         messages.push({
           kind: 'GameActionResponse',
-          descriptions: [getDescription(currentRoom)],
+          descriptions: [getName(currentRoom), getDescription(currentRoom)],
           directions: currentRoom.connections?.map((c) => {
             var direction: AvailableDirection = {
               direction: c.name,
@@ -93,6 +110,7 @@ export const createGame = (doof: Doof) => {
             }
             return direction
           }),
+          roomId: currentRoom.id,
         })
         markRoomVisited(currentRoom)
 
@@ -112,7 +130,7 @@ export const createGame = (doof: Doof) => {
 
       messages.push({
         kind: 'GameActionResponse',
-        descriptions: [getDescription(currentRoom)],
+        descriptions: [getName(currentRoom), getDescription(currentRoom)],
         directions: currentRoom.connections?.map((c) => {
           var direction: AvailableDirection = {
             direction: c.name,
@@ -121,6 +139,7 @@ export const createGame = (doof: Doof) => {
           }
           return direction
         }),
+        roomId: currentRoom.id,
       })
       markRoomVisited(currentRoom)
 

@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AppLayout: typeof import('./src/ui/components/layout/AppLayout.vue')['default']
     copy: typeof import('./src/ui/components/transcript/GameActionResponseEntry copy.vue')['default']
     GameActionEntry: typeof import('./src/ui/components/transcript/GameActionEntry.vue')['default']
     GameActionLog: typeof import('./src/ui/components/transcript/GameActionLog.vue')['default']
@@ -18,11 +19,14 @@ declare module 'vue' {
     LastGameActionEntry: typeof import('./src/ui/components/transcript/LastGameActionEntry.vue')['default']
     LAstGameActionEntry: typeof import('./src/ui/components/transcript/LAstGameActionEntry.vue')['default']
     LastGameActionResponseEntry: typeof import('./src/ui/components/transcript/LastGameActionResponseEntry.vue')['default']
+    RoomImage: typeof import('./src/ui/components/room/RoomImage.vue')['default']
+    RoomImagePlaceholder: typeof import('./src/ui/components/room/RoomImagePlaceholder.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SystemMessageEntry: typeof import('./src/ui/components/transcript/SystemMessageEntry.vue')['default']
     UApp: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/components/App.vue')['default']
     UButton: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/components/Button.vue')['default']
     UCard: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/components/Card.vue')['default']
+    UIcon: typeof import('./node_modules/.pnpm/@nuxt+ui@4.10.0_312a50086cb8e63ca2f3e930e1b4c92d/node_modules/@nuxt/ui/dist/runtime/vue/components/Icon.vue')['default']
   }
 }

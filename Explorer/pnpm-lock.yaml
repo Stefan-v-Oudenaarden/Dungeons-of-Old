@@ -56,6 +56,9 @@ importers:
       vue-router:
         specifier: ^5.2.0
         version: 5.2.0(@vue/compiler-sfc@3.5.40)(esbuild@0.27.7)(pinia@4.0.2(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.40(typescript@6.0.3)))(rolldown@1.2.1)(vite@8.2.0(@types/node@24.13.3)(esbuild@0.27.7)(jiti@2.7.0)(sass-embedded@1.100.0)(sass@1.100.0)(yaml@2.9.0))(vue@3.5.40(typescript@6.0.3))
+      vue-stick-to-bottom:
+        specifier: ^1.0.1
+        version: 1.0.1(vue@3.5.40(typescript@6.0.3))
     devDependencies:
       '@iconify-json/game-icons':
         specifier: ^1.2.4
@@ -3345,6 +3348,12 @@ packages:
       vite:
         optional: true
 
+  vue-stick-to-bottom@1.0.1:
+    resolution: {integrity: sha512-RuT83MqGsQuBwCYq3KOlsXIz9u2ITE5iToJyM6iOOT17gvxaCjgU6lvOCjbRNVwejy7KxSy5EZG9UOuR+WkEVA==}
+    engines: {node: '>=22.22.0', pnpm: '>=11.15.1'}
+    peerDependencies:
+      vue: '>=3.3.0'
+
   vue-tsc@3.3.9:
     resolution: {integrity: sha512-TS3Y1ux/IRoE8OCP2PpACAeOseuIs0UvWrcr7u+w3PmfY+SlCfEf8zjrBgnQksHUgLpthi5vHlffcQTQTdPBZA==}
     hasBin: true
@@ -6519,6 +6528,10 @@ snapshots:
       - rollup
       - unloader
       - webpack
+
+  vue-stick-to-bottom@1.0.1(vue@3.5.40(typescript@6.0.3)):
+    dependencies:
+      vue: 3.5.40(typescript@6.0.3)
 
   vue-tsc@3.3.9(typescript@6.0.3):
     dependencies:

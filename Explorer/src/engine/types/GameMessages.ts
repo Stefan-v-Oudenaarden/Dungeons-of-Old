@@ -2,6 +2,7 @@ export interface GameActionResponse {
   kind: 'GameActionResponse'
   descriptions: string[]
   directions: AvailableDirection[] | undefined
+  roomId?: string
 }
 
 export interface AvailableDirection {

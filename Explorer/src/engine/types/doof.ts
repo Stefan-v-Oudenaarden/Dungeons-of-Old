@@ -51,11 +51,18 @@ export interface Connection {
   conditionFailure?: string
 }
 
+/** Not part of the original DOOF schema — presentation assets layered on top, not extractor output. */
+export interface EnrichedData {
+  image?: string
+  music?: string
+}
+
 /** `Domain/Room.cs` */
 export interface Room {
   id: string
   name: string
   descriptions: Descriptions
+  enriched?: EnrichedData
   flags?: Record<string, boolean>
   tags?: string[]
   scenery?: string[]
